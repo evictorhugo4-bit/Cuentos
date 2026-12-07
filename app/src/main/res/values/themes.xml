@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Menú de cuentos -->
+    <style name="Tema.Menu" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:colorPrimary">@color/morado</item>
+        <item name="android:colorAccent">@color/morado</item>
+        <item name="android:statusBarColor">@color/morado</item>
+        <item name="android:windowBackground">@color/fondo_menu</item>
+    </style>
+
+    <!-- Lector a pantalla completa -->
+    <style name="Tema.Cuento" parent="android:Theme.Material.NoActionBar.Fullscreen">
+        <item name="android:windowBackground">@android:color/black</item>
+        <item name="android:statusBarColor">@android:color/black</item>
+        <item name="android:navigationBarColor">@android:color/black</item>
+    </style>
+</resources>

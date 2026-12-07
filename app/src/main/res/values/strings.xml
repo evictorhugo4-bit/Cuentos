@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Cuentos Bíblicos para Niños</string>
+    <string name="sin_cuentos">Todavía no hay cuentos.\nPonelos en app/src/main/assets/cuentos</string>
+    <string name="sin_paginas">Este cuento todavía no tiene páginas.</string>
+</resources>

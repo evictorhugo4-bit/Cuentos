@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icono: libro abierto -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:fillColor="#5B3A9E" android:pathData="M54,0a54,54 0,1 1,0 108a54,54 0,1 1,0 -108z" />
+    <path android:fillColor="#FFF8E7" android:pathData="M22,32 Q38,26 52,34 L52,80 Q38,72 22,78 Z" />
+    <path android:fillColor="#FFEFC7" android:pathData="M86,32 Q70,26 56,34 L56,80 Q70,72 86,78 Z" />
+    <path android:fillColor="#F2B705" android:pathData="M28,44 L46,44 L46,47 L28,47 Z M28,52 L46,52 L46,55 L28,55 Z M62,44 L80,44 L80,47 L62,47 Z M62,52 L80,52 L80,55 L62,55 Z" />
+</vector>
