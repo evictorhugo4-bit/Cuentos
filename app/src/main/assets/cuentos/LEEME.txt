@@ -2,5 +2,5 @@ Cada cuento va en su propia carpeta, numerada: 01-nombre, 02-nombre, ...
 Dentro de cada carpeta:
   titulo.txt  -> el título que se ve en el menú
   01.jpg      -> la portada (primera página)
-  02.txt, 03.jpg, 04.txt ... -> las páginas, en orden por número.
-     Las .jpg/.png/.webp se muestran como imagen; las .txt como texto.
+  cuento.txt  -> el texto del cuento. Cada página se separa con una línea que tenga solo:  ---
+(Opcional: más imágenes numeradas 02.jpg, 03.jpg... se muestran después de la portada, antes del texto)

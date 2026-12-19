@@ -52,7 +52,7 @@ class MainActivity : Activity() {
 
         override fun onBindViewHolder(h: Holder, position: Int) {
             val c = cuentos[position]
-            h.titulo.text = "${position + 1}. ${c.titulo}"
+            h.titulo.text = "${c.numero}. ${c.titulo}"
             h.portada.setImageDrawable(null)
             h.cargando = c.portada
             c.portada?.let { ruta ->

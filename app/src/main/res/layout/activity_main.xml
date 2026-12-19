@@ -5,16 +5,15 @@
     android:background="@color/fondo_menu"
     android:orientation="vertical">
 
-    <TextView
+    <ImageView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@color/morado"
-        android:gravity="center"
-        android:padding="18dp"
-        android:text="@string/app_name"
-        android:textColor="@android:color/white"
-        android:textSize="24sp"
-        android:textStyle="bold" />
+        android:layout_height="170dp"
+        android:background="@color/fondo_menu"
+        android:contentDescription="@string/app_name"
+        android:paddingTop="8dp"
+        android:paddingBottom="4dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/logo" />
 
     <FrameLayout
         android:layout_width="match_parent"
