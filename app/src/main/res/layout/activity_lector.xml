@@ -24,6 +24,17 @@
         android:textSize="16sp" />
 
     <TextView
+        android:id="@+id/botonVoz"
+        android:layout_width="52dp"
+        android:layout_height="52dp"
+        android:layout_gravity="top|end"
+        android:layout_margin="14dp"
+        android:background="#88000000"
+        android:contentDescription="Activar o silenciar la voz"
+        android:gravity="center"
+        android:textSize="24sp" />
+
+    <TextView
         android:id="@+id/vacio"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"

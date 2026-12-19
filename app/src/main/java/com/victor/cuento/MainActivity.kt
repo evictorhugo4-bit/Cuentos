@@ -63,7 +63,9 @@ class MainActivity : Activity() {
             }
             h.itemView.setOnClickListener {
                 startActivity(Intent(this@MainActivity, LectorActivity::class.java)
-                    .putExtra(LectorActivity.EXTRA_CARPETA, c.carpeta))
+                    .putExtra(LectorActivity.EXTRA_CARPETA, c.carpeta)
+                    .putExtra(LectorActivity.EXTRA_TITULO, c.titulo)
+                    .putExtra(LectorActivity.EXTRA_NUMERO, c.numero))
             }
         }
     }

@@ -15,11 +15,18 @@ class LectorActivity : Activity() {
 
     companion object {
         const val EXTRA_CARPETA = "carpeta"
+        const val EXTRA_TITULO = "titulo"
+        const val EXTRA_NUMERO = "numero"
     }
 
     private lateinit var pager: ViewPager2
     private lateinit var contador: TextView
     private var total = 0
+    private lateinit var narrador: Narrador
+    private lateinit var botonVoz: TextView
+    private var paginas: List<Pagina> = emptyList()
+    private var titulo = ""
+    private var numero = 0
     private val prefs by lazy { getSharedPreferences("cuento", MODE_PRIVATE) }
     private val ocultarContador = Runnable { contador.animate().alpha(0f).setDuration(400) }
 
@@ -31,8 +38,21 @@ class LectorActivity : Activity() {
         contador = findViewById(R.id.contador)
 
         val carpeta = intent.getStringExtra(EXTRA_CARPETA) ?: run { finish(); return }
-        val paginas = Cuentos.paginas(this, carpeta)
+        paginas = Cuentos.paginas(this, carpeta)
         total = paginas.size
+        titulo = intent.getStringExtra(EXTRA_TITULO) ?: ""
+        numero = intent.getIntExtra(EXTRA_NUMERO, 0)
+
+        narrador = Narrador(this)
+        narrador.activo = prefs.getBoolean("voz", true)
+        botonVoz = findViewById(R.id.botonVoz)
+        actualizarBotonVoz()
+        botonVoz.setOnClickListener {
+            narrador.activo = !narrador.activo
+            prefs.edit().putBoolean("voz", narrador.activo).apply()
+            actualizarBotonVoz()
+            if (narrador.activo) leerPagina(pager.currentItem)
+        }
 
         if (total == 0) {
             findViewById<View>(R.id.vacio).visibility = View.VISIBLE
@@ -56,6 +76,7 @@ class LectorActivity : Activity() {
                 contador.text = "${position + 1} / $total"
                 mostrarContador()
                 prefs.edit().putInt(clave, position).apply()
+                leerPagina(position)
             }
         })
 
@@ -64,6 +85,35 @@ class LectorActivity : Activity() {
         pager.setCurrentItem(ultima, false)
         contador.text = "${ultima + 1} / $total"
         mostrarContador()
+        leerPagina(ultima)
+    }
+
+    /** Lee en voz alta la página que se está mirando. */
+    private fun leerPagina(pos: Int) {
+        if (!::narrador.isInitialized) return
+        when (val p = paginas.getOrNull(pos)) {
+            is Pagina.Texto -> narrador.leer(p.texto)
+            is Pagina.Imagen ->
+                if (pos == 0 && titulo.isNotEmpty()) {
+                    val n = if (numero > 0) "Cuento número $numero.\n" else ""
+                    narrador.leer(n + titulo)
+                } else narrador.callar()
+            null -> narrador.callar()
+        }
+    }
+
+    private fun actualizarBotonVoz() {
+        botonVoz.text = if (narrador.activo) "🔊" else "🔇"
+    }
+
+    override fun onStop() {
+        super.onStop()
+        if (::narrador.isInitialized) narrador.callar()
+    }
+
+    override fun onDestroy() {
+        if (::narrador.isInitialized) narrador.cerrar()
+        super.onDestroy()
     }
 
     private fun irA(pos: Int) {
